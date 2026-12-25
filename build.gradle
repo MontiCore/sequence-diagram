@@ -6,7 +6,7 @@ plugins {
   id "de.monticore.generator" version "$mc_version"
   id "maven-publish"
   id "com.gradleup.shadow" version "$shadow_plugin_version"
-  id 'org.ec4j.editorconfig' version "0.0.3"
+  id "de.se_rwth.codestyle" version "$mc_version"
 }
 
 group = "de.monticore.lang"
@@ -25,7 +25,7 @@ dependencies {
   implementation "de.se_rwth.commons:se-commons-utilities:$commons_version"
   //implementation "com.google.guava:guava:23.0"
 
-  implementation "org.antlr:antlr4-runtime:4.12.0"
+  implementation "org.antlr:antlr4-runtime:$antlr_version"
   implementation "de.monticore:monticore-runtime:$mc_version"
   implementation "de.monticore:monticore-grammar:$mc_version"
   implementation ("de.monticore:monticore-grammar:$mc_version") {capabilities {
@@ -40,7 +40,7 @@ dependencies {
   implementation "commons-cli:commons-cli:$commons_cli_version"
 
   // libraries for sd diff
-  implementation("de.se_rwth:automata-library:1.4-SNAPSHOT") {
+  implementation("de.se_rwth:automata-library:$automata_version") {
     exclude group: "com.google.guava", module: "guava"
   }
 
@@ -82,6 +82,11 @@ tasks.withType(JavaCompile).configureEach {
   options.encoding = "UTF-8"
 }
 
+
+// ignore spotless' formatting in Gradle's check task
+spotless {
+  enforceCheck = false
+}
 
 // generated java doc contains errors, disable for now
 javadoc.failOnError = false
