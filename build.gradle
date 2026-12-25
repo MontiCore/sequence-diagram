@@ -6,7 +6,7 @@ plugins {
   id "de.monticore.generator" version "$mc_version"
   id "maven-publish"
   id "com.gradleup.shadow" version "$shadow_plugin_version"
-  id 'org.ec4j.editorconfig' version "$editorconfig_plugin_version"
+  id "de.se_rwth.codestyle" version "$mc_version"
 }
 
 group = "de.monticore.lang"
@@ -82,6 +82,11 @@ tasks.withType(JavaCompile).configureEach {
   options.encoding = "UTF-8"
 }
 
+
+// ignore spotless' formatting in Gradle's check task
+spotless {
+  enforceCheck = false
+}
 
 // generated java doc contains errors, disable for now
 javadoc.failOnError = false
